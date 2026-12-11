@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Now</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h2>Harbour Health Hub</h2>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="memberships.html">Memberships</a>
+        <a href="contact.html">Contact</a>
+        <a href="booking.html">Book Now</a>
+    </nav>
+</header>
+
+<main>
+    <h1>Book a Session</h1>
+    <p>Choose your service, date and available time.</p>
+    <p>Demo booking system. Please use test details.</p>
+
+    <form id="bookingForm">
+
+        <label for="service">Service</label>
+        <select id="service" required>
+            <option value="">Select a service</option>
+            <option>General Health Consultation</option>
+            <option>Physiotherapy</option>
+            <option>Mental Wellbeing Counselling</option>
+            <option>Nutrition Advice</option>
+            <option>Yoga</option>
+            <option>Pilates</option>
+            <option>Low-impact Cardio</option>
+            <option>Health Check</option>
+            <option>Stress Management</option>
+            <option>Group Meditation</option>
+            <option>Corporate Wellbeing</option>
+        </select>
+
+        <label for="date">Date</label>
+        <input type="date" id="date" required>
+
+        <label for="time">Available Time</label>
+        <select id="time" required>
+            <option value="">Select a time</option>
+            <option>09:00 AM</option>
+            <option>10:00 AM</option>
+            <option>11:00 AM</option>
+            <option>01:00 PM</option>
+            <option>02:00 PM</option>
+            <option>03:00 PM</option>
+        </select>
+
+        <label for="name">Full Name</label>
+        
+<input type="text" id="name" placeholder="Enter your full name" required>
+
+
+        <label for="email">Email Address</label>
+        
+<input type="email" id="email" placeholder="example@email.com" required>
+
+
+        <button class="button" type="submit">Confirm Booking</button>
+
+        <p id="bookingMessage" role="status"></p>
+
+    </form>
+</main>
+
+<footer>
+    <p>Harbour Health Hub | Sydney | Contact Us</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>

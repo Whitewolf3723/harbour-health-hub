@@ -1,0 +1,235 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f5f9f7;
+    color: #263238;
+}
+
+header {
+    background-color: #135d59;
+    color: white;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h2 {
+    margin: 0;
+    color: white;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 8px;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+main {
+    padding: 32px;
+    min-height: 80vh;
+}
+
+h1, h2, h3 {
+    color: #135d59;
+}
+
+.banner {
+    background-color: #e8f3ec;
+    border: 1px solid #a7beb5;
+    height: 180px;
+    padding: 20px;
+    margin-bottom: 16px;
+}
+
+.button {
+    display: inline-block;
+    background-color: #135d59;
+    color: white;
+    padding: 14px 20px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+}
+
+.cards {
+    display: flex;
+    gap: 12px;
+}
+
+.card {
+    background-color: white;
+    border: 1px solid #a7beb5;
+    padding: 15px;
+    flex: 1;
+}
+
+a {
+    color: #135d59;
+}
+
+footer {
+    background-color: #135d59;
+    color: white;
+    padding: 20px;
+}
+
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        text-align: center;
+    }
+
+    nav a {
+        display: inline-block;
+    }
+
+    main {
+        padding: 16px;
+    }
+
+    .cards {
+        flex-direction: column;
+    }
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.membership-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+li {
+    margin-bottom: 12px;
+}
+
+@media (max-width: 768px) {
+    .service-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .membership-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+form {
+    background-color: white;
+    border: 1px solid #a7beb5;
+    padding: 20px;
+    max-width: 800px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 18px;
+    border: 1px solid #a7beb5;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+}
+
+button {
+    font-size: 16px;
+}
+
+#bookingMessage, #contactMessage {
+    font-weight: bold;
+}
+
+textarea {
+    resize: vertical;
+}
+
+a:focus, button:focus, input:focus,
+select:focus, textarea:focus {
+    outline: 3px solid #135d59;
+    outline-offset: 3px;
+}
+
+header a:focus {
+    outline-color: white;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+nav a:last-child {
+    background-color: #a8d5ba;
+    color: #135d59;
+    padding: 10px 15px;
+    font-weight: bold;
+}
+
+.button:hover {
+    background-color: #0b403d;
+}
+
+.card {
+    border-radius: 5px;
+}
+
+input, select, textarea {
+    border-color: #788c84;
+    border-radius: 4px;
+}
+
+.banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.banner {
+    padding: 0;
+    height: 250px;
+    overflow: hidden;
+}
+
+@media (max-width: 768px) {
+    header {
+        padding: 10px;
+        gap: 5px;
+    }
+
+    header h2 {
+        font-size: 20px;
+    }
+
+    nav a {
+        margin: 4px;
+        font-size: 14px;
+    }
+
+    .banner {
+        height: 160px;
+    }
+}
