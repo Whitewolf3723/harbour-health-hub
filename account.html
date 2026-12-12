@@ -23,7 +23,7 @@
     </nav>
 </header>
 <main id="main">
-    <p class="notice">Student demonstration only. Use fictional details and an @example.com email. No real appointments, payments or medical information.</p>
+    <p class="notice">Student demonstration only. No real appointments, payments or medical information.</p>
     <h1>My Account</h1>
     <p id="status" role="status">Connecting...</p>
     <div id="accountContent" hidden>
@@ -41,7 +41,7 @@
     </div>
     <form id="completeProfile" hidden>
         <h2>Finish account setup</h2>
-        <label for="name">Demo name</label><input id="name" required pattern="Test [A-Za-z ]{1,40}" placeholder="Test Student" maxlength="45">
+        <label for="name">Full Name</label><input id="name" required pattern=".*\S.*" placeholder="Enter your name" maxlength="45">
         <label for="plan">Membership</label><select id="plan" required><option value="">Choose a plan</option><option>Premium</option><option>Standard</option><option>Pay-As-You-Go</option></select>
         <button class="button">Save membership</button>
     </form>
