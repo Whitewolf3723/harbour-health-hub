@@ -26,21 +26,21 @@
 </header>
 
 <main id="main">
-    <p class="notice">Student demonstration only. Use fictional details and an @example.com email. No real appointments, payments or medical information.</p>
+    <p class="notice">Student demonstration only. No real appointments, payments or medical information.</p>
     <h1>Contact Us</h1>
     <p>Ask us about services, memberships or custom plans.</p>
-    <p>Send a fictional enquiry to the demonstration staff database. No real contact details or medical information.</p>
+    <p>Send an enquiry to the demonstration staff database. Do not include medical or sensitive information.</p>
 
     <form id="contactForm">
 
         <label for="contactName">Full Name</label>
         
-<input type="text" id="contactName" placeholder="Test Student" pattern="Test [A-Za-z ]{1,40}" maxlength="45" required>
+<input type="text" id="contactName" placeholder="Enter your name" pattern=".*\S.*" maxlength="45" required>
 
 
         <label for="contactEmail">Email Address</label>
         
-<input type="email" id="contactEmail" placeholder="student1@example.com" pattern="[a-zA-Z0-9._+]+@example\.com" maxlength="100" required>
+<input type="email" id="contactEmail" placeholder="name@example.com" maxlength="100" required>
 
         <label for="subject">Subject</label>
         <select id="subject" required>
