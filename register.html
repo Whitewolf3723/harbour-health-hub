@@ -23,14 +23,14 @@
     </nav>
 </header>
 <main id="main">
-    <p class="notice">Student demonstration only. Use fictional details and an @example.com email. No real appointments, payments or medical information.</p>
+    <p class="notice">Student demonstration only. No real appointments, payments or medical information.</p>
     <h1>Create an Account</h1>
     <p>Choose a demo membership. No payment or email verification is needed.</p>
     <form id="registerForm">
-        <label for="name">Demo name (e.g. Test Student)</label>
-        <input id="name" required pattern="Test [A-Za-z ]{1,40}" maxlength="45" placeholder="Test Student" title="Start with Test followed by a fictional name">
-        <label for="email">Demo email</label>
-        <input id="email" type="email" required pattern="[a-zA-Z0-9._+]+@example\.com" maxlength="100" placeholder="student1@example.com" autocomplete="username">
+        <label for="name">Full Name</label>
+        <input id="name" required pattern=".*\S.*" maxlength="45" placeholder="Enter your name" title="Enter a non-empty name">
+        <label for="email">Email Address</label>
+        <input id="email" type="email" required maxlength="100" placeholder="name@example.com" autocomplete="username">
         <label for="password">Password (at least 6 characters)</label>
         <input id="password" type="password" required minlength="6" autocomplete="new-password">
         <label for="plan">Membership</label>
