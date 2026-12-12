@@ -8,20 +8,25 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <header>
     <h2>Harbour Health Hub</h2>
-    <nav>
-        <a href="index.html">Home</a>
+    <nav aria-label="Main navigation">
+        <a href="index.html" aria-current="page">Home</a>
         <a href="about.html">About</a>
         <a href="services.html">Services</a>
         <a href="memberships.html">Memberships</a>
+        <a href="resources.html">Resources</a>
         <a href="contact.html">Contact</a>
+        <a href="login.html">Login</a>
+        <a href="account.html">My Account</a>
         <a href="booking.html">Book Now</a>
     </nav>
 </header>
 
-<main>
+<main id="main">
+    <p class="notice">Student demonstration only. Use fictional details and an @example.com email. No real appointments, payments or medical information.</p>
 
     <h1>Your health, our priority</h1>
     <p>Affordable wellbeing services for everyone in Sydney.</p>
@@ -60,7 +65,7 @@
 </main>
 
 <footer>
-    <p>Harbour Health Hub | Sydney | Contact Us</p>
+    <p>Harbour Health Hub | Sydney | <a href="contact.html">Contact Us</a> | Student demonstration</p>
 </footer>
 
 </body>

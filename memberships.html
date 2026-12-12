@@ -8,34 +8,39 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <header>
     <h2>Harbour Health Hub</h2>
-    <nav>
+    <nav aria-label="Main navigation">
         <a href="index.html">Home</a>
         <a href="about.html">About</a>
         <a href="services.html">Services</a>
-        <a href="memberships.html">Memberships</a>
+        <a href="memberships.html" aria-current="page">Memberships</a>
+        <a href="resources.html">Resources</a>
         <a href="contact.html">Contact</a>
+        <a href="login.html">Login</a>
+        <a href="account.html">My Account</a>
         <a href="booking.html">Book Now</a>
     </nav>
 </header>
 
-<main>
+<main id="main">
+    <p class="notice">Student demonstration only. Use fictional details and an @example.com email. No real appointments, payments or medical information.</p>
     <h1>Membership Options</h1>
-    <p>Choose a plan that suits your needs.</p>
+    <p>Choose a plan that suits your needs. Existing members can <a href="login.html">log in</a>.</p>
 
     <div class="membership-grid">
 
         <div class="card">
             <h2>Premium Membership</h2>
             <ul>
-                <li>Unlimited fitness classes</li>
+                <li>Unlimited fitness classes, subject to availability</li>
                 <li>Priority consultation booking</li>
                 <li>Monthly wellbeing check</li>
-                <li>Discount on workshops</li>
+                <li>Discount on workshops (demo: 10%, no payment taken)</li>
             </ul>
-            <a class="button" href="contact.html">Enquire Now</a>
+            <a class="button" href="register.html?plan=Premium">Choose Premium</a>
         </div>
 
         <div class="card">
@@ -45,7 +50,7 @@
                 <li>Standard consultation booking</li>
                 <li>Access to online resources</li>
             </ul>
-            <a class="button" href="contact.html">Enquire Now</a>
+            <a class="button" href="register.html?plan=Standard">Choose Standard</a>
         </div>
 
         <div class="card">
@@ -53,9 +58,9 @@
             <ul>
                 <li>Book individual sessions</li>
                 <li>No long-term commitment</li>
-                <li>Limited access to group sessions</li>
+                <li>Limited access to group sessions (demo: one per month)</li>
             </ul>
-            <a class="button" href="booking.html">Book Now</a>
+            <a class="button" href="register.html?plan=Pay-As-You-Go">Choose Pay-As-You-Go</a>
         </div>
 
         <div class="card">
@@ -66,14 +71,15 @@
                 <li>Additional support needs</li>
                 <li>Contact us to arrange a plan</li>
             </ul>
-            <a class="button" href="contact.html">Contact Us</a>
+            <a class="button" href="contact.html?subject=Custom%20Plans">Request Custom Plan</a>
         </div>
 
     </div>
+<p>Demo rules: group capacity is eight, individual appointments have one place, and membership is selected at registration. Actual prices and policies would be confirmed by the centre.</p>
 </main>
 
 <footer>
-    <p>Harbour Health Hub | Sydney | Contact Us</p>
+    <p>Harbour Health Hub | Sydney | <a href="contact.html">Contact Us</a> | Student demonstration</p>
 </footer>
 
 </body>

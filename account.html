@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account | Harbour Health Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+    <h2>Harbour Health Hub</h2>
+    <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="memberships.html">Memberships</a>
+        <a href="resources.html">Resources</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html">Login</a>
+        <a href="account.html" aria-current="page">My Account</a>
+        <a href="booking.html">Book Now</a>
+    </nav>
+</header>
+<main id="main">
+    <p class="notice">Student demonstration only. Use fictional details and an @example.com email. No real appointments, payments or medical information.</p>
+    <h1>My Account</h1>
+    <p id="status" role="status">Connecting...</p>
+    <div id="accountContent" hidden>
+        <h2 id="memberName"></h2>
+        <p id="memberPlan"></p>
+        <p id="memberEmail"></p>
+        <h2>Membership benefits</h2>
+        <p id="benefits"></p>
+        <p id="usage"></p>
+        <p><a class="button" href="booking.html">Book a session</a> <a class="button" href="resources.html">Online resources</a></p>
+        <h2>My Bookings</h2>
+        <div id="history" class="history"></div>
+        <p>To request a cancellation or a membership change, use <a href="contact.html?subject=Booking">Contact Us</a>.</p>
+        <button id="logout" class="button" type="button">Logout</button>
+    </div>
+    <form id="completeProfile" hidden>
+        <h2>Finish account setup</h2>
+        <label for="name">Demo name</label><input id="name" required pattern="Test [A-Za-z ]{1,40}" placeholder="Test Student" maxlength="45">
+        <label for="plan">Membership</label><select id="plan" required><option value="">Choose a plan</option><option>Premium</option><option>Standard</option><option>Pay-As-You-Go</option></select>
+        <button class="button">Save membership</button>
+    </form>
+    <p id="loginLinks" hidden><a class="button" href="login.html">Login</a> <a class="button" href="register.html">Register</a></p>
+</main>
+<footer><p>Harbour Health Hub | Sydney | <a href="contact.html">Contact Us</a> | Student demonstration</p></footer>
+<script type="module" src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Harbour Health Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+    <h2>Harbour Health Hub</h2>
+    <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="memberships.html">Memberships</a>
+        <a href="resources.html">Resources</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html" aria-current="page">Login</a>
+        <a href="account.html">My Account</a>
+        <a href="booking.html">Book Now</a>
+    </nav>
+</header>
+<main id="main">
+    <p class="notice">Student demonstration only. Use fictional details and an @example.com email. No real appointments, payments or medical information.</p>
+    <h1>Login</h1>
+    <p>Sign in to your membership account to book and view your appointments.</p>
+    <form id="loginForm">
+        <label for="email">Demo email</label>
+        <input id="email" type="email" required placeholder="student1@example.com" autocomplete="username">
+        <label for="password">Password</label>
+        <input id="password" type="password" required autocomplete="current-password">
+        <button class="button" disabled>Login</button>
+        <p id="status" role="status">Connecting...</p>
+    </form>
+    <p>New customer? <a href="register.html">Create an account</a>.</p>
+</main>
+<footer><p>Harbour Health Hub | Sydney | <a href="contact.html">Contact Us</a> | Student demonstration</p></footer>
+<script type="module" src="script.js"></script>
+</body>
+</html>

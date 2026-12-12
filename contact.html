@@ -8,34 +8,39 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <header>
     <h2>Harbour Health Hub</h2>
-    <nav>
+    <nav aria-label="Main navigation">
         <a href="index.html">Home</a>
         <a href="about.html">About</a>
         <a href="services.html">Services</a>
         <a href="memberships.html">Memberships</a>
-        <a href="contact.html">Contact</a>
+        <a href="resources.html">Resources</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+        <a href="login.html">Login</a>
+        <a href="account.html">My Account</a>
         <a href="booking.html">Book Now</a>
     </nav>
 </header>
 
-<main>
+<main id="main">
+    <p class="notice">Student demonstration only. Use fictional details and an @example.com email. No real appointments, payments or medical information.</p>
     <h1>Contact Us</h1>
     <p>Ask us about services, memberships or custom plans.</p>
-    <p>Demo contact form. Please use test details.</p>
+    <p>Send a fictional enquiry to the demonstration staff database. No real contact details or medical information.</p>
 
     <form id="contactForm">
 
         <label for="contactName">Full Name</label>
         
-<input type="text" id="contactName" placeholder="Enter your full name" required>
+<input type="text" id="contactName" placeholder="Test Student" pattern="Test [A-Za-z ]{1,40}" maxlength="45" required>
 
 
         <label for="contactEmail">Email Address</label>
         
-<input type="email" id="contactEmail" placeholder="example@email.com" required>
+<input type="email" id="contactEmail" placeholder="student1@example.com" pattern="[a-zA-Z0-9._+]+@example\.com" maxlength="100" required>
 
         <label for="subject">Subject</label>
         <select id="subject" required>
@@ -49,10 +54,10 @@
 
         <label for="message">Message</label>
         
-<textarea id="message" rows="5" placeholder="Enter your enquiry here" required></textarea>
+<textarea id="message" rows="5" maxlength="500" placeholder="Enter your enquiry here" required></textarea>
 
 
-        <button class="button" type="submit">Send Enquiry</button>
+        <button class="button" type="submit" disabled>Send Enquiry</button>
 
         <p id="contactMessage" role="status"></p>
 
@@ -60,10 +65,10 @@
 </main>
 
 <footer>
-    <p>Harbour Health Hub | Sydney | Contact Us</p>
+    <p>Harbour Health Hub | Sydney | <a href="contact.html">Contact Us</a> | Student demonstration</p>
 </footer>
 
-<script src="script.js"></script>
+<script type="module" src="script.js"></script>
 
 </body>
 </html>

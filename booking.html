@@ -1,85 +1,47 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Book Now</title>
+    <title>Book Now | Harbour Health Hub</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
+<a class="skip" href="#main">Skip to content</a>
 <header>
     <h2>Harbour Health Hub</h2>
-    <nav>
+    <nav aria-label="Main navigation">
         <a href="index.html">Home</a>
         <a href="about.html">About</a>
         <a href="services.html">Services</a>
         <a href="memberships.html">Memberships</a>
+        <a href="resources.html">Resources</a>
         <a href="contact.html">Contact</a>
-        <a href="booking.html">Book Now</a>
+        <a href="login.html">Login</a>
+        <a href="account.html">My Account</a>
+        <a href="booking.html" aria-current="page">Book Now</a>
     </nav>
 </header>
-
-<main>
+<main id="main">
+    <p class="notice">Student demonstration only. Use fictional details and an @example.com email. No real appointments, payments or medical information.</p>
     <h1>Book a Session</h1>
-    <p>Choose your service, date and available time.</p>
-    <p>Demo booking system. Please use test details.</p>
-
-    <form id="bookingForm">
-
+    <p>Choose a service, date and available time. All times are Sydney local time.</p>
+    <p id="bookingMessage" role="status">Connecting to the booking database...</p>
+    <p id="bookingLogin" hidden><a class="button" href="login.html">Login to book</a> <a class="button" href="register.html">Register</a></p>
+    <form id="bookingForm" hidden>
+        <p id="bookingPlan"></p>
         <label for="service">Service</label>
-        <select id="service" required>
-            <option value="">Select a service</option>
-            <option>General Health Consultation</option>
-            <option>Physiotherapy</option>
-            <option>Mental Wellbeing Counselling</option>
-            <option>Nutrition Advice</option>
-            <option>Yoga</option>
-            <option>Pilates</option>
-            <option>Low-impact Cardio</option>
-            <option>Health Check</option>
-            <option>Stress Management</option>
-            <option>Group Meditation</option>
-            <option>Corporate Wellbeing</option>
-        </select>
-
+        <select id="service" required><option value="">Select a service</option><option>General Health Consultation</option><option>Physiotherapy</option><option>Mental Wellbeing Counselling</option><option>Nutrition Advice</option><option>Yoga</option><option>Pilates</option><option>Low-impact Cardio</option><option>Health Check</option><option>Stress Management</option><option>Group Meditation</option><option>Corporate Wellbeing</option><option>Monthly Wellbeing Check</option></select>
         <label for="date">Date</label>
         <input type="date" id="date" required>
-
         <label for="time">Available Time</label>
-        <select id="time" required>
-            <option value="">Select a time</option>
-            <option>09:00 AM</option>
-            <option>10:00 AM</option>
-            <option>11:00 AM</option>
-            <option>01:00 PM</option>
-            <option>02:00 PM</option>
-            <option>03:00 PM</option>
-        </select>
-
-        <label for="name">Full Name</label>
-        
-<input type="text" id="name" placeholder="Enter your full name" required>
-
-
-        <label for="email">Email Address</label>
-        
-<input type="email" id="email" placeholder="example@email.com" required>
-
-
-        <button class="button" type="submit">Confirm Booking</button>
-
-        <p id="bookingMessage" role="status"></p>
-
+        <select id="time" required disabled><option value="">Select a time</option><option>09:00 AM</option><option>10:00 AM</option><option>11:00 AM</option><option>01:00 PM</option><option>02:00 PM</option><option>03:00 PM</option></select>
+        <p id="availability" role="status"></p>
+        <button class="button" disabled>Confirm Booking</button>
     </form>
+    <p>View confirmed sessions in <a href="account.html">My Account</a>.</p>
 </main>
-
-<footer>
-    <p>Harbour Health Hub | Sydney | Contact Us</p>
-</footer>
-
+<footer><p>Harbour Health Hub | Sydney | <a href="contact.html">Contact Us</a> | Student demonstration</p></footer>
 <script type="module" src="script.js"></script>
-
 </body>
 </html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | Harbour Health Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+    <h2>Harbour Health Hub</h2>
+    <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="memberships.html">Memberships</a>
+        <a href="resources.html">Resources</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html">Login</a>
+        <a href="account.html">My Account</a>
+        <a href="booking.html">Book Now</a>
+    </nav>
+</header>
+<main id="main">
+    <p class="notice">Student demonstration only. Use fictional details and an @example.com email. No real appointments, payments or medical information.</p>
+    <h1>Create an Account</h1>
+    <p>Choose a demo membership. No payment or email verification is needed.</p>
+    <form id="registerForm">
+        <label for="name">Demo name (e.g. Test Student)</label>
+        <input id="name" required pattern="Test [A-Za-z ]{1,40}" maxlength="45" placeholder="Test Student" title="Start with Test followed by a fictional name">
+        <label for="email">Demo email</label>
+        <input id="email" type="email" required pattern="[a-zA-Z0-9._+]+@example\.com" maxlength="100" placeholder="student1@example.com" autocomplete="username">
+        <label for="password">Password (at least 6 characters)</label>
+        <input id="password" type="password" required minlength="6" autocomplete="new-password">
+        <label for="plan">Membership</label>
+        <select id="plan" required>
+            <option value="">Choose a membership</option>
+            <option>Premium</option><option>Standard</option><option>Pay-As-You-Go</option>
+        </select>
+        <p>Custom plans are arranged through <a href="contact.html?subject=Custom%20Plans">Contact Us</a>.</p>
+        <button class="button" disabled>Create Account</button>
+        <p id="status" role="status">Connecting...</p>
+    </form>
+    <p>Already registered? <a href="login.html">Log in</a>.</p>
+</main>
+<footer><p>Harbour Health Hub | Sydney | <a href="contact.html">Contact Us</a> | Student demonstration</p></footer>
+<script type="module" src="script.js"></script>
+</body>
+</html>
