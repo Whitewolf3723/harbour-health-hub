@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Book Now | Harbour Health Hub</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?rev=payments1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -37,11 +37,14 @@
         <label for="time">Available Time</label>
         <select id="time" required disabled><option value="">Select a time</option><option>09:00 AM</option><option>10:00 AM</option><option>11:00 AM</option><option>01:00 PM</option><option>02:00 PM</option><option>03:00 PM</option></select>
         <p id="availability" role="status"></p>
-        <button class="button" disabled>Confirm Booking</button>
+        <p id="checkoutTotal">Select a service to see the total.</p>
+        <p><a id="membershipPay" href="payment.html" hidden>Pay membership for this month</a></p>
+        <p>Payment method: simulated checkout (no real money or card details).</p>
+        <button class="button" disabled>Confirm and Pay</button>
     </form>
     <p>View confirmed sessions in <a href="account.html">My Account</a>.</p>
 </main>
-<footer><p>Harbour Health Hub | Sydney | <a href="contact.html">Contact Us</a> | Website preview</p></footer>
-<script type="module" src="script.js"></script>
+<footer><p>Harbour Health Hub | Sydney | <a href="contact.html">Contact Us</a> | <a href="admin.html">Staff Login</a> | Website preview</p></footer>
+<script type="module" src="script.js?rev=payments1"></script>
 </body>
 </html>

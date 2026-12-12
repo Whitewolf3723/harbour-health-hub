@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Administration | Harbour Health Hub</title>
+    <link rel="stylesheet" href="style.css?rev=payments1">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+    <h2>Harbour Health Hub</h2>
+    <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="memberships.html">Memberships</a>
+        <a href="resources.html">Resources</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html">Login</a>
+        <a href="account.html">My Account</a>
+        <a href="booking.html">Book Now</a>
+    </nav>
+</header>
+<main id="main">
+    <h1>Staff Administration</h1>
+    <p id="adminStatus" role="status">Connecting...</p>
+    <form id="adminForm">
+        <label for="adminName">Username or email</label><input id="adminName" required autocomplete="username">
+        <label for="adminPassword">Password</label><input id="adminPassword" type="password" required autocomplete="current-password">
+        <button class="button" disabled>Admin Login</button>
+    </form>
+    <section id="dashboard" hidden>
+        <h2>Overview</h2><p id="stats" class="notice"></p><p>Payments are simulated and no real money is collected.</p>
+        <p><button class="button" id="refreshAdmin">Refresh</button> <button class="button" id="exportAdmin">Export CSV</button> <button class="button" id="adminLogout">Logout</button></p>
+        <label for="adminSearch">Search records</label><input id="adminSearch" placeholder="Search by name, service, date or status">
+        <h2>Members</h2><div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Plan</th></tr></thead><tbody id="membersBody"></tbody></table></div>
+        <h2>Bookings</h2><div class="table-wrap"><table><thead><tr><th>Name</th><th>Service</th><th>Date</th><th>Time</th><th>Plan</th><th>Status</th><th>Price</th><th>Action</th></tr></thead><tbody id="bookingsBody"></tbody></table></div>
+        <h2>Payments and receipts</h2><div class="table-wrap"><table><thead><tr><th>Name</th><th>Description</th><th>Amount</th><th>Status</th></tr></thead><tbody id="paymentsBody"></tbody></table></div>
+        <h2>Enquiries and custom plans</h2><div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Subject</th><th>Message</th><th>Status</th><th>Quote</th><th>Action</th></tr></thead><tbody id="enquiriesBody"></tbody></table></div>
+        <h2>Session availability</h2><div class="table-wrap"><table><thead><tr><th>Service</th><th>Date</th><th>Time</th><th>Booked places</th></tr></thead><tbody id="slotsBody"></tbody></table></div>
+        <p><a href="services.html">View service prices</a> | <a href="memberships.html">View membership prices</a></p>
+    </section>
+</main>
+<footer><p>Harbour Health Hub | Sydney | <a href="contact.html">Contact Us</a> | <a href="admin.html">Staff Login</a> | Website preview</p></footer>
+<script type="module" src="payments.js?rev=payments1"></script>
+</body>
+</html>

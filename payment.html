@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Membership Checkout | Harbour Health Hub</title>
+    <link rel="stylesheet" href="style.css?rev=payments1">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+    <h2>Harbour Health Hub</h2>
+    <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="memberships.html">Memberships</a>
+        <a href="resources.html">Resources</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html">Login</a>
+        <a href="account.html">My Account</a>
+        <a href="booking.html">Book Now</a>
+    </nav>
+</header>
+<main id="main">
+    <h1>Membership Checkout</h1>
+    <p>Simulated checkout only. No card details or real money are collected.</p>
+    <p id="payPlan"></p>
+    <p id="status" role="status">Connecting...</p>
+    <p id="payLogin" hidden><a href="login.html">Login</a> or <a href="register.html">Register</a></p>
+    <form id="payForm" hidden>
+        <label for="payMonth">Membership month</label><input id="payMonth" type="month" required>
+        <p>Payment method: simulated payment</p>
+        <button class="button" disabled>Confirm Payment</button>
+    </form>
+    <p id="payReceipt" hidden><a class="button" href="account.html">View receipt in My Account</a></p>
+</main>
+<footer><p>Harbour Health Hub | Sydney | <a href="contact.html">Contact Us</a> | <a href="admin.html">Staff Login</a> | Website preview</p></footer>
+<script type="module" src="payments.js?rev=payments1"></script>
+</body>
+</html>

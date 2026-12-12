@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Account | Harbour Health Hub</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?rev=payments1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -33,7 +33,11 @@
         <p id="benefits"></p>
         <p id="usage"></p>
         <p><a class="button" href="booking.html">Book a session</a> <a class="button" href="resources.html">Online resources</a></p>
-        <h2>My Bookings</h2>
+        <h2>Membership Payments</h2>
+        <p id="paymentState"></p>
+        <p><a class="button" href="payment.html">Pay / Renew Membership</a></p>
+        <div id="paymentHistory"></div>
+        <h2>My Bookings and Session Receipts</h2>
         <div id="history" class="history"></div>
         <p>To request a cancellation or a membership change, use <a href="contact.html?subject=Booking">Contact Us</a>.</p>
         <button id="logout" class="button" type="button">Logout</button>
@@ -46,7 +50,7 @@
     </form>
     <p id="loginLinks" hidden><a class="button" href="login.html">Login</a> <a class="button" href="register.html">Register</a></p>
 </main>
-<footer><p>Harbour Health Hub | Sydney | <a href="contact.html">Contact Us</a> | Website preview</p></footer>
-<script type="module" src="script.js"></script>
+<footer><p>Harbour Health Hub | Sydney | <a href="contact.html">Contact Us</a> | <a href="admin.html">Staff Login</a> | Website preview</p></footer>
+<script type="module" src="script.js?rev=payments1"></script>
 </body>
 </html>

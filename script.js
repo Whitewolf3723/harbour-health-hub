@@ -18,6 +18,14 @@ const fitness = ["Yoga", "Pilates", "Low-impact Cardio"];
 const groups = [...fitness, "Stress Management", "Group Meditation", "Corporate Wellbeing"];
 const consultations = ["General Health Consultation", "Physiotherapy", "Mental Wellbeing Counselling", "Nutrition Advice"];
 const plans = ["Premium", "Standard", "Pay-As-You-Go"];
+const planPrices = { Premium: 5000, Standard: 3000, "Pay-As-You-Go": 0 };
+const servicePrices = {"General Health Consultation": 2000, "Physiotherapy": 3000, "Mental Wellbeing Counselling": 3500, "Nutrition Advice": 1800, "Yoga": 600, "Pilates": 800, "Low-impact Cardio": 500, "Health Check": 1500, "Stress Management": 1200, "Group Meditation": 500, "Corporate Wellbeing": 5000, "Monthly Wellbeing Check": 1500};
+function money(amount) { return "PKR " + Number(amount).toLocaleString("en-PK"); }
+function paymentRef(month) { return doc(db, "membersV4", auth.currentUser.uid, "payments", month); }
+function bookingPrice(plan, activity) {
+    if ((plan !== "Pay-As-You-Go" && fitness.includes(activity)) || (plan === "Premium" && activity === "Monthly Wellbeing Check")) return 0;
+    return Math.round(servicePrices[activity] * (plan === "Premium" && activity === "Stress Management" ? 0.9 : 1));
+}
 const benefits = {
     Premium: "Unlimited fitness classes, reserved 9 AM consultation slots, one wellbeing check per month and a demo 10% workshop discount.",
     Standard: "Up to six fitness classes per month, standard consultations and online resources.",
@@ -50,7 +58,7 @@ function errorText(error) {
     if (error.code === "auth/email-already-in-use") return "This account already exists. Please log in.";
     if (error.code === "auth/invalid-credential" || error.code === "auth/wrong-password" || error.code === "auth/user-not-found") return "Incorrect email or password.";
     if (error.code === "auth/operation-not-allowed") return "Authentication is not enabled in Firebase.";
-    if (error.code === "permission-denied") return "Database permission denied. Check the V4 Firestore rules.";
+    if (error.code === "permission-denied") return "Database permission denied. Check the current Firestore rules.";
     if (error.code === "auth/weak-password") return "Choose a password with at least 6 characters.";
     return "Unable to complete the request. Check your connection and Firebase setup.";
 }
@@ -122,7 +130,7 @@ async function account() {
     }
     let data = profile.data();
     el("memberName").textContent = "Welcome, " + data.name;
-    el("memberPlan").textContent = "Membership: " + data.plan;
+    el("memberPlan").textContent = "Membership: " + data.plan + " | " + money(planPrices[data.plan]) + " per month";
     el("memberEmail").textContent = data.email;
     el("benefits").textContent = benefits[data.plan];
     el("accountContent").hidden = false;
@@ -132,6 +140,14 @@ async function account() {
         catch (error) { show("status", errorText(error), true); }
     });
     let month = today().slice(0, 7);
+    let bills = await getDocsFromServer(collection(profileRef(), "payments"));
+    let paid = bills.docs.some(b => b.id === month && b.data().plan === data.plan);
+    el("paymentState").textContent = data.plan === "Pay-As-You-Go" ? "No monthly fee." : paid ? "Membership paid for " + month : "Membership payment due for " + month;
+    for (let bill of bills.docs) {
+        let b = bill.data(); let line = document.createElement("p");
+        line.textContent = "Receipt membership-" + bill.id + " | " + b.plan + " | " + money(b.amount) + " | Simulated";
+        el("paymentHistory").append(line);
+    }
     let suffix = data.plan === "Standard" ? "fitness" : data.plan === "Pay-As-You-Go" ? "group" : "wellbeing";
     let limit = data.plan === "Standard" ? 6 : 1;
     let used = count(await getDocFromServer(usageRef(month + "_" + suffix)));
@@ -142,7 +158,7 @@ async function account() {
     for (let item of items) {
         let card = document.createElement("div");
         card.className = "card";
-        card.textContent = item.activity + " | " + item.day + " | " + item.time + " | Confirmed" + (item.discount ? " | " + item.discount + "% demo workshop discount" : "");
+        card.textContent = item.activity + " | " + item.day + " | " + item.time + " | " + (item.status || "Confirmed") + (Number.isInteger(item.amount) ? " | Receipt: " + money(item.amount) + " (simulated)" : " | Earlier booking") + (item.discount ? " | " + item.discount + "% demo workshop discount" : "");
         el("history").append(card);
     }
 }
@@ -170,11 +186,22 @@ async function booking() {
         time.disabled = true;
         button.disabled = true;
         show("availability", "");
+        el("checkoutTotal").textContent = activity ? "Session price: " + money(bookingPrice(plan, activity)) : "Select a service to see the total.";
+        el("membershipPay").hidden = true;
         for (let option of time.options) { option.textContent = option.value || "Select a time"; option.disabled = false; }
         date.min = today();
         if (!activity || !day || day < date.min) return;
         show("availability", "Checking available times...");
         try {
+            if (plan !== "Pay-As-You-Go") {
+                let bill = await getDocFromServer(paymentRef(day.slice(0,7)));
+                if (current !== revision) return;
+                if (!bill.exists() || bill.data().plan !== plan) {
+                    show("availability", "Pay your membership for " + day.slice(0,7) + " before booking.", true);
+                    el("membershipPay").href = "payment.html?month=" + day.slice(0,7);
+                    el("membershipPay").hidden = false; return;
+                }
+            }
             let q = quota(plan, activity, day);
             if (q && count(await getDocFromServer(usageRef(q.id))) >= q.limit) {
                 if (current === revision) show("availability", "You have reached your monthly membership limit for this service.", true);
@@ -217,14 +244,18 @@ async function booking() {
                 let slotData = await transaction.get(slot);
                 let own = await transaction.get(appointment);
                 let used = q ? count(await transaction.get(usageRef(q.id))) : 0;
+                if (plan !== "Pay-As-You-Go") {
+                    let bill = await transaction.get(paymentRef(day.slice(0,7)));
+                    if (!bill.exists() || bill.data().plan !== plan) throw new Error("Membership payment required.");
+                }
                 if (own.exists()) throw new Error("You have already booked this session.");
                 if (count(slotData) >= capacity(activity)) throw new Error("This session is fully booked.");
                 if (q && used >= q.limit) throw new Error("Your monthly membership limit has been reached.");
-                transaction.set(appointment, { activity, day, time: selected, plan, discount });
+                transaction.set(appointment, { activity, day, time: selected, plan, discount, amount: bookingPrice(plan, activity) });
                 transaction.set(slot, { activity, day, time: selected, count: count(slotData) + 1, lastUid: auth.currentUser.uid });
                 if (q) transaction.set(usageRef(q.id), { count: used + 1, lastSlot: id });
             });
-            show("bookingMessage", "Demo booking confirmed: " + activity + " on " + day + " at " + selected + (discount ? " | " + discount + "% demo workshop discount." : "."));
+            show("bookingMessage", "Booking confirmed. Simulated payment: " + money(bookingPrice(plan, activity)) + " | " + activity + " on " + day + " at " + selected + (discount ? " | " + discount + "% demo workshop discount." : "."));
             form.reset();
         } catch (error) { show("bookingMessage", error.code ? errorText(error) : error.message, true); console.error(error); }
         service.disabled = date.disabled = false;
@@ -268,3 +299,4 @@ async function start() {
     }
 }
 start();
+export { auth, db, el, show, member, today, profileRef, count, quota, errorText, money, planPrices, servicePrices, paymentRef };
